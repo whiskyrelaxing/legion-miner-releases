@@ -92,7 +92,7 @@ sixty four.
 | `rx/0` | Monero, Tari, Salvium, and other stock RandomX chains |
 | `rx/sfx` | Safex |
 | `rx/wow` | Wownero |
-| `sha256d` | Bitcoin, and Veil's asic lane |
+| `sha256d` | Bitcoin, Kvanta5, and Veil's asic lane |
 | `scrypt` | Litecoin and Dogecoin |
 | `xel/v3` | Xelis; `--algo xelis` names it too |
 | `progpow` | Veil's gpu lane: a gpu when there is a usable one, cpu if not |
@@ -127,6 +127,7 @@ prints this table from the binary.
 | Dogecoin | `dogecoin` | scrypt | needs `--payout-address` |
 | Xelis | `xelis` | xel/v3 | the node's work feed; `--wallet` is the `xel:` address paid |
 | Tari | `tari` | rx/0 | its own RandomX lane, from the node's mining endpoint; the node pays its own address |
+| Kvanta5 | `kvanta5` | sha256d | pays only a P2QR or P2SH address, checked at startup |
 
 Veil runs three proof of work lanes in parallel, each with its own difficulty,
 and `--algo` picks which one to mine:
@@ -171,6 +172,16 @@ and pays that address, so the miner names no wallet:
 
     legion-miner --coin tari --daemon http://127.0.0.1:18085
 
+Kvanta5 is a Bitcoin derived chain with one rule a miner has to know: every
+output, the coinbase's included, must pay P2SH or its quantum resistant P2QR,
+and its nodes reject a block paying anything else. The miner refuses at startup
+a `--payout-address` that is neither, and `getnewaddress` in a Kvanta5 wallet
+gives a P2QR one:
+
+    legion-miner --coin kvanta5 --daemon http://127.0.0.1:55550 \
+      --rpc-user <user> --rpc-pass <pass> --payout-address <address> \
+      --zmq tcp://127.0.0.1:55551
+
 A pool says "accepted" for a share and for a block alike, so a pool miner on its
 own cannot tell which it just sent. Given `--zmq` on your own node's feed it
 can: the node publishes the bar the next block has to beat, and a share past
@@ -180,8 +191,8 @@ shares and the best share seen, as before.
 
 ## Usb asics
 
-GekkoScience Compac F and Compac A2 sticks mine Bitcoin and Veil's sha256d
-lane. `--asic auto` is the default: a box with sticks parks its cpu and splits
+GekkoScience Compac F and Compac A2 sticks mine Bitcoin, Kvanta5, and Veil's
+sha256d lane. `--asic auto` is the default: a box with sticks parks its cpu and splits
 the work by what each stick measurably does. The Compac F's reset line and the
 A2's usb interface are root only, so a stick run starts under `sudo` and gives
 root back as soon as the sticks are open; no udev rules or group changes.
@@ -191,8 +202,8 @@ root back as soon as the sticks are open; no udev rules or group changes.
 
 `--stratum-port PORT` makes a box the solo pool for the network miners on your
 lan, against your own node, sharing its Legion slice. It serves the stratum
-Bitaxes, Antminers, Goldshells, and LuckyMiners speak for Bitcoin, Litecoin,
-and Dogecoin; xmrig's protocol for Salvium, Monero, Wownero, Safex, and Veil's
+Bitaxes, Antminers, Goldshells, and LuckyMiners speak for Bitcoin, Kvanta5,
+Litecoin, and Dogecoin; xmrig's protocol for Salvium, Monero, Wownero, Safex, and Veil's
 randomx lane; T-Rex's dialect for Veil's ProgPoW lane; and for Veil's sha256d
 lane the plain Bitcoin stratum, so an AxeOS unit, a Bitaxe, a Lucky Miner, or a
 NerdQaxe, mines Veil while the miner builds each Veil block itself, with the
