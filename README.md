@@ -136,7 +136,8 @@ and `--algo` picks which one to mine:
       --rpc-user <user> --rpc-pass <pass>
 
 A Bitcoin derived chain hands out the ingredients of a block rather than a
-header, so the miner builds the block and `--payout-address` names who it pays.
+header, so the miner builds the block and `--wallet`, which `--payout-address`
+also names, says who it pays.
 The node itself checks the address, so a typo is a startup error. `--zmq` on
 the node's zmq feed brings a new block to the miners the moment the node has it.
 
