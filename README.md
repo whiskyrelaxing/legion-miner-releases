@@ -90,6 +90,7 @@ sixty four.
 | algo | used by |
 |---|---|
 | `rx/0` | Monero, Tari, Salvium, and other stock RandomX chains |
+| `rx/2` | RandomX v2, rx/0's dataset under the v2 vm; Auriq's cpu lane |
 | `rx/sfx` | Safex |
 | `rx/wow` | Wownero |
 | `sha256d` | Bitcoin, Kvanta5, and Veil's asic lane |
@@ -101,11 +102,16 @@ sixty four.
 
 Every algorithm is validated against real blocks from its own chain rather than
 against published vectors: the tests reconstruct a mined block's hashing input
-and reproduce the proof of work the network accepted. Nothing ships without that.
+and reproduce the proof of work the network accepted. Nothing ships without that,
+with one exception for now: no chain runs RandomX v2 yet, so rx/2 is held to
+upstream's published v2 answers, in light and full mode, until a chain's blocks
+can take their place.
 
-RandomX comes from tevador/RandomX, vendored as a submodule pinned to v1.2.1.
-The three RandomX variants are separate builds of that source with their own
-parameters, isolated at link time so they can live in one binary. ProgPoW and
+RandomX comes from tevador/RandomX, vendored as a submodule pinned past v2.0.1
+to upstream's 9d3e606, which carries the fixes since that release. The three
+RandomX variants are separate builds of that source with their own parameters,
+isolated at link time so they can live in one binary; v2 is a mode of the stock
+build, so rx/2 shares rx/0's build and dataset. ProgPoW and
 ethash come from the vendored implementation Veil's node validates with, and
 XelisHash from the library Xelis's node validates with, at the revision its
 release pins.
