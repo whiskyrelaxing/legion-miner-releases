@@ -70,7 +70,11 @@ they are, including across a bridge. A box with docker or vm interfaces can
 narrow that with `--legion-iface <name>`, repeated for more than one. A name
 that matches nothing is refused at startup rather than leaving the miner
 broadcasting to nowhere. `--legion-peer host:48711`, one per box, reaches
-boxes a broadcast cannot, across subnets or a vpn.
+boxes a broadcast cannot, across subnets or a vpn. Across the internet,
+`--legion-peer tcp://host` links over tcp instead, and every box in that Legion
+takes the same `--legion-secret`, which is also what lets a box accept those
+links on tcp/48711. Both ends prove they hold it before any gossip flows and
+every frame is tagged with it, so a box that merely reaches the port cannot join.
 
 Background mining (`--background`) drops every mining thread to the lowest
 scheduling priority, nice 19 on Linux and macOS, idle priority class on Windows,
