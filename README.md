@@ -74,7 +74,8 @@ boxes a broadcast cannot, across subnets or a vpn. Across the internet,
 `--legion-peer tcp://host` links over tcp instead, and every box in that Legion
 takes the same `--legion-secret`, which is also what lets a box accept those
 links on tcp/48711. Naming one box is enough, the rest link to each other from
-the roster it hands out. Both ends prove they hold the secret before any gossip
+the roster it hands out, and where two boxes cannot link, a box linked to both
+passes their company links and finds between them. Both ends prove they hold the secret before any gossip
 flows and every frame is tagged with it, so a box that merely reaches the port
 cannot join.
 
